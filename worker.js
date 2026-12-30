@@ -1671,7 +1671,7 @@ function legalPage(title, content) {
   </head>
   <body>
     <main class="legal-wrap">
-      <a class="back-link" href="/">â Back to dashboard</a>
+      <a class="back-link" href="/">Ã¢ÂÂ Back to dashboard</a>
       <div class="legal-card">
         <img class="legal-logo" src="${CONFIG.logo}" alt="Tuko">
         <p class="eyebrow">TUKO STAFF HUB</p>
@@ -3165,9 +3165,9 @@ function getDashboardHTML(user, initialShiftId = null) {
 
         <div class="shift-calendar">
   <div class="shift-calendar-header">
-    <button onclick="changeShiftWeek(-1)">‹</button>
+    <button onclick="changeShiftWeek(-1)">â¹</button>
     <h3 id="shift-week-label">This week</h3>
-    <button onclick="changeShiftWeek(1)">›</button>
+    <button onclick="changeShiftWeek(1)">âº</button>
   </div>
 
   <div id="shift-week-days" class="shift-week-days"></div>
@@ -3183,7 +3183,7 @@ function getDashboardHTML(user, initialShiftId = null) {
       </section>
 
       <section id="shift-details-page" hidden>
-        <a href="/shifts" class="back-link">â Back to shifts</a>
+        <a href="/shifts" class="back-link">Ã¢ÂÂ Back to shifts</a>
 
         <div class="page-title">
           <div class="eyebrow">SHIFT INFORMATION</div>
@@ -3594,21 +3594,39 @@ let selectedShiftDate = new Date();
 selectedShiftDate.setHours(0, 0, 0, 0);
 
 function shiftDateObject(value) {
-  const parts = String(value).split("/");
-  if (parts.length !== 3) return null;
+  const parts = String(value).split("-");
 
-  const day = Number(parts[0]);
-  const month = Number(parts[1]) - 1;
-  const year = 2000 + Number(parts[2]);
+  if (parts.length === 3) {
+    const year = Number(parts[0]);
+    const month = Number(parts[1]) - 1;
+    const day = Number(parts[2]);
 
-  const date = new Date(year, month, day);
-  if (
-    date.getDate() !== day ||
-    date.getMonth() !== month ||
-    date.getFullYear() !== year
-  ) return null;
+    const date = new Date(year, month, day);
 
-  return date;
+    if (
+      date.getFullYear() === year &&
+      date.getMonth() === month &&
+      date.getDate() === day
+    ) return date;
+  }
+
+  const legacy = String(value).split("/");
+
+  if (legacy.length === 3) {
+    const day = Number(legacy[0]);
+    const month = Number(legacy[1]) - 1;
+    const year = 2000 + Number(legacy[2]);
+
+    const date = new Date(year, month, day);
+
+    if (
+      date.getDate() === day &&
+      date.getMonth() === month &&
+      date.getFullYear() === year
+    ) return date;
+  }
+
+  return null;
 }
 
 function sameShiftDay(a, b) {
@@ -3632,7 +3650,7 @@ function renderShiftCalendar() {
 
   weekLabel.textContent =
     start.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) +
-    " – " +
+    " â " +
     end.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
   const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -3663,7 +3681,7 @@ function renderShiftCalendar() {
     return date && sameShiftDay(date, selectedShiftDate);
   });
 
-  document.getElementById("shift-list").innerHTML =
+  st").innerHTML =
     selectedShifts.length
       ? selectedShifts.map(shiftCard).join("")
       : '<div class="card empty">No shifts scheduled for this day.</div>';
@@ -3688,7 +3706,7 @@ function changeShiftWeek(direction) {
             ? shiftsData.map(shiftCard).join("")
             : '<div class="card empty">There are no shifts available.</div>';
 
-          document.getElementById("shift-list").innerHTML = markup;
+          renderShiftCalendar();
           const homeShifts = document.getElementById("home-shifts");
 
 if (homeShifts) {
