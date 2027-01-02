@@ -4204,10 +4204,10 @@ function renderAdminRequirements() {
       '<p>' + adminEscape(item.description) + '</p>' +
       '</div>' +
       '<div class="admin-item-actions">' +
-      '<button class="secondary-button" onclick="editRequirement(\\'' +
-      adminEscape(item.id) + '\\')">Edit</button>' +
-      '<button class="danger-button" onclick="deleteRequirement(\\'' +
-      adminEscape(item.id) + '\\')">Delete</button>' +
+      '<button class="secondary-button" onclick="editRequirement(\'' +
+      adminEscape(item.id) + '\')">Edit</button>' +
+      '<button class="danger-button" onclick="deleteRequirement(\'' +
+      adminEscape(item.id) + '\')">Delete</button>' +
       '</div>' +
       '</div>';
   }).join("");
@@ -4235,8 +4235,8 @@ function renderAdminRequirements() {
             '<small class="subtitle">' + adminEscape(date) + '</small>' +
             '</div>' +
             '<div class="admin-item-actions">' +
-            '<button class="danger-button" onclick="deleteAnnouncement(\\'' +
-            adminEscape(item.id) + '\\')">Delete</button>' +
+            '<button class="danger-button" onclick="deleteAnnouncement(\'' +
+            adminEscape(item.id) + '\')">Delete</button>' +
             '</div>' +
             '</div>';
         }).join("");
@@ -4274,10 +4274,10 @@ function renderAdminShifts() {
       '</small>' +
       '</div>' +
       '<div class="admin-item-actions">' +
-      '<button class="secondary-button" onclick="editShift(\\'' +
-      adminEscape(item.id) + '\\')">Edit</button>' +
-      '<button class="danger-button" onclick="deleteShift(\\'' +
-      adminEscape(item.id) + '\\')">Delete</button>' +
+      '<button class="secondary-button" onclick="editShift(\'' +
+      adminEscape(item.id) + '\')">Edit</button>' +
+      '<button class="danger-button" onclick="deleteShift(\'' +
+      adminEscape(item.id) + '\')">Delete</button>' +
       '</div>' +
       '</div>';
   }).join("");
@@ -5623,17 +5623,17 @@ document.getElementById(
 
         if (claimedByMe) {
           action =
-            '<button class="secondary-button" onclick="openShift(\\'' +
+            '<button class="secondary-button" onclick="openShift(\'' +
             escapeText(shift.id) +
-            '\\')">View shift</button>';
+            '\')">View shift</button>';
         } else if (claimedByOther) {
           action =
             '<button class="primary-button" disabled>Claimed</button>';
         } else {
           action =
-            '<button class="primary-button" onclick="claimShift(\\'' +
+            '<button class="primary-button" onclick="claimShift(\'' +
             escapeText(shift.id) +
-            '\\')">Claim Shift</button>';
+            '\')">Claim Shift</button>';
         }
 
         const cardClass = claimedByOther
@@ -5891,14 +5891,14 @@ renderShiftCalendar();
 
           if (shift.claimedByMe) {
             actions.innerHTML =
-              '<button class="danger-button" onclick="cancelShift(\\'' +
+              '<button class="danger-button" onclick="cancelShift(\'' +
               escapeText(shift.id) +
-              '\\')">Cancel shift</button>';
+              '\')">Cancel shift</button>';
           } else if (!shift.claimed) {
             actions.innerHTML =
-              '<button class="primary-button" onclick="claimShift(\\'' +
+              '<button class="primary-button" onclick="claimShift(\'' +
               escapeText(shift.id) +
-              '\\')">Claim Shift</button>';
+              '\')">Claim Shift</button>';
           } else {
             actions.innerHTML =
               '<p class="subtitle">This shift is hosted by ' +
@@ -5938,19 +5938,19 @@ renderShiftCalendar();
           markup += attendees.map(attendee => {
             const controls = isHost
               ? '<div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">' +
-                '<select class="attendance-select" onchange="updateAttendance(\\'' +
-                escapeText(shift.id) + '\\',\\'' +
-                escapeText(attendee.userId) + '\\',this.value)">' +
+                '<select class="attendance-select" onchange="updateAttendance(\'' +
+                escapeText(shift.id) + '\',\'' +
+                escapeText(attendee.userId) + '\',this.value)">' +
                 ["Pending", "Attended"].map(status =>
                   '<option value="' + status + '"' +
                   (attendee.status === status ? " selected" : "") +
                   '>' + status + '</option>'
                 ).join("") +
                 '</select>' +
-                '<button class="danger-button" onclick="removeAttendee(\\'' +
-                escapeText(shift.id) + '\\',\\'' +
+                '<button class="danger-button" onclick="removeAttendee(\'' +
+                escapeText(shift.id) + '\',\'' +
                 escapeText(attendee.userId) +
-                '\\')">Remove</button>' +
+                '\')">Remove</button>' +
                 '</div>'
               : '<span class="rank-tag">' +
                 escapeText(attendee.status || "Pending") +
